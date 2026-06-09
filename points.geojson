@@ -1,0 +1,13 @@
+{
+"type": "FeatureCollection",
+"name": "points",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "fid": 1, "name": "Sharn", "category": "City", "description": null }, "geometry": { "type": "Point", "coordinates": [ -40.745462694971394, 7.336301790981569 ] } },
+{ "type": "Feature", "properties": { "fid": 2, "name": "Wroat", "category": "City", "description": "Capitol of Breland" }, "geometry": { "type": "Point", "coordinates": [ -36.152880383540889, 12.629577163944404 ] } },
+{ "type": "Feature", "properties": { "fid": 3, "name": "Stormreach", "category": "City", "description": null }, "geometry": { "type": "Point", "coordinates": [ -64.900588535338159, -15.145331710813808 ] } },
+{ "type": "Feature", "properties": { "fid": 4, "name": "Three Barrel Cove", "category": "City", "description": null }, "geometry": { "type": "Point", "coordinates": [ -62.510562023660832, -10.175224853201586 ] } },
+{ "type": "Feature", "properties": { "fid": 5, "name": "Karakos", "category": "City", "description": "Ruins" }, "geometry": { "type": "Point", "coordinates": [ -87.443148880570163, -24.479048761598655 ] } },
+{ "type": "Feature", "properties": { "fid": 6, "name": "Kulikoor", "category": "City", "description": "Kapaerian Vulkoori Settlement" }, "geometry": { "type": "Point", "coordinates": [ -88.094810903560813, -23.40138132774894 ] } }
+]
+}

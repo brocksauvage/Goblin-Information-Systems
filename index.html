@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Tile Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <style>
+    html, body { height: 100%; margin: 0; }
+    #map { height: 100%; background: #111; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script>
+    // Tiles are laid out as tiles/{z}/0/{y}.jpg
+    //   - z = zoom level / directory (0 = most zoomed out, 7 = most zoomed in)
+    //   - the middle column directory is always "0"
+    //   - at zoom z there are 2^z tiles stacked vertically (1 wide, 2^z tall)
+    // Each tile is 256x256, so the full image is 256 px wide by 256 * 2^7 px tall.
+    const MIN_ZOOM = 0;
+    const MAX_ZOOM = 7;
+    const TILE_SIZE = 256;
+    const IMAGE_WIDTH = TILE_SIZE;                 // 1 tile wide
+    const IMAGE_HEIGHT = TILE_SIZE * Math.pow(2, MAX_ZOOM); // 2^7 tiles tall
+
+    const map = L.map('map', {
+      crs: L.CRS.Simple,
+      minZoom: MIN_ZOOM,
+      maxZoom: MAX_ZOOM,
+    });
+
+    // Convert the image's pixel extent (at max native zoom) into map bounds.
+    const southWest = map.unproject([0, IMAGE_HEIGHT], MAX_ZOOM);
+    const northEast = map.unproject([IMAGE_WIDTH, 0], MAX_ZOOM);
+    const bounds = new L.LatLngBounds(southWest, northEast);
+
+    L.tileLayer('tiles/{z}/0/{y}.jpg', {
+      minZoom: MIN_ZOOM,
+      maxZoom: MAX_ZOOM,
+      tileSize: TILE_SIZE,
+      noWrap: true,
+      bounds: bounds,
+    }).addTo(map);
+
+    map.setMaxBounds(bounds);
+    map.fitBounds(bounds);
+  </script>
+</body>
+</html>
